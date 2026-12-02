@@ -49,24 +49,6 @@ namespace LeeNaKyung2593202 {
     }
 }
 
-class student {
-    public:
-    virtual ~student() {
-        std::cout<<"~student() destructor\n";
-    }
-};
-
-class derived : public student {
-    int* a{};
-
-public:
-    derived (int length) : a{new int [length]} {}
-    ~derived() override {
-        std::cout<<"~derived() destructor\n";
-        delete[] a;
-    }
-    };
-
 int main(){
     using namespace LeeNaKyung2593202;
     std::cout<< "\n=========1. slicing Problem========\n";
