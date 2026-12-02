@@ -10,6 +10,10 @@
 // -출력연산자<<
 // -입력연산자>>
 
+//3. 클래스3.h: 지난 실습에서 만든 클래스를 이용
+
+//-print함수를 가상으로 
+
 
 #pragma once
 #include "student.h"
@@ -48,7 +52,7 @@ public:
         testMajor();
     }
 
-    void print(std::ostream& os = std::cout) const {
+    void print(std::ostream& os = std::cout) const override{
         student::print(os);
         os << "Major: " << major << "\n";
     }

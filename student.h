@@ -5,6 +5,11 @@
 // -출력연산자<<: print함수를 이용
 // -private을 protected로
 
+//2. 클래스1.h: 지난 실습에서 만든 클래스에 다음을 추가
+
+//-print함수를 가상으로 
+
+//-가상소멸자
 #pragma once
 #include <string>
 #include <iostream>
@@ -44,6 +49,8 @@ protected:
     }
 
 public:
+    
+    virtual ~student() {std::cout<<"~student() destructor\n";}
     student(const std::string& n = "no name yet",
             int d = 1234567, int s = 0)
         : name{n}, id{d}, score{s} {
@@ -77,7 +84,7 @@ public:
     void setScore(int s) { score = s; testScore(); calGrade(); }
     void setGrade(char g) { grade = g; }
 
-    void print(std::ostream& os = std::cout) const {
+    virtual void print(std::ostream& os = std::cout) const {
         os << std::setfill(' ')
            << std::setw(15) << name
            << "(" << id << "):"
@@ -122,5 +129,12 @@ public:
         return s1.score + s2.score;
     }
 };
+
+class derived : public student {
+    int* a{};
+public:
+    derived (int)
+
+    };
 }
 
