@@ -44,9 +44,26 @@ namespace LeeNaKyung2593202 {
     }
 }
 
+class student {
+    virtual ~student() {std::cout<<"~student() destructor\n";}
+};
+
+class derived : public student {
+    int* a{};
+public:
+    derived (int length) : a{new int [length]} {}
+    ~derived(){
+        std::cout<<"~derived() destructor\n";
+        delete[] a;
+    }
+    };
+
 int main(){
     using namespace LeeNaKyung2593202;
-
+    derived* d{new derived(5)};
+    student* pb{d};
+    delte pb;
+    
     studentUniversity su{"Lee",1234567,100,"Enngineering"}; su.print();
     
 }

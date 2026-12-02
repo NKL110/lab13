@@ -130,11 +130,7 @@ public:
     }
 };
 
-class derived : public student {
-    int* a{};
-public:
-    derived (int)
 
-    };
+
 }
 
