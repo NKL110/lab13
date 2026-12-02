@@ -31,6 +31,11 @@
 #include "studentUniversity.h"
 #include <sstream>
 #include <fstream>
+#include <iostream>
+#include <memory>
+#include <vector>
+
+
 
 namespace LeeNaKyung2593202 {
 
@@ -45,14 +50,18 @@ namespace LeeNaKyung2593202 {
 }
 
 class student {
-    virtual ~student() {std::cout<<"~student() destructor\n";}
+    public:
+    virtual ~student() {
+        std::cout<<"~student() destructor\n";
+    }
 };
 
 class derived : public student {
     int* a{};
+
 public:
     derived (int length) : a{new int [length]} {}
-    ~derived(){
+    ~derived() override {
         std::cout<<"~derived() destructor\n";
         delete[] a;
     }
@@ -60,10 +69,79 @@ public:
 
 int main(){
     using namespace LeeNaKyung2593202;
-    derived* d{new derived(5)};
-    student* pb{d};
-    delte pb;
+    std::cout<< "\n=========1. slicing Problem========\n";
+
+    studentUniversity su1{"Lee", 1234567, 100, "Engineering"};
+
+    su1.print();
+
+    student s1=su1;
+    s1.print();
+
+
+    std::cout<< "\n=========2. slicing Problem Defeated (pointer)========\n";
+
+
+
+    studentUniversity* p3= &su1;
     
-    studentUniversity su{"Lee",1234567,100,"Enngineering"}; su.print();
+    p3-> print();
     
+    student*p1 =p3;
+    
+    p1->print();
+
+    std::cout<< "\n=========3. slicing Problem Defeated (dynamic)========\n";
+
+    student*p2 =new studentUniversity {
+        "Kim", 2345678, 95, "Computer Science"
+    };
+
+    p2->print();
+
+    delete p2;
+    std::cout<< "\n=========4. slicing Problem Defeated (smart pointer)========\n";
+
+    std:: unique_ptr<student> sp=
+        std:: make_unique<studentUniversity> (
+            "Park", 3456789, 90, "Mathematics"
+        );
+    sp->print();
+
+    std::cout<< "\n=========5. std::vectpr (object slicing)========\n";
+
+    std::vector<student> v;
+    v.emplace_back("Choi",4567890,85);
+    v.push_back(studentUniversity{
+        "Jung",5678901,98,"Physics"});
+
+    for (const auto& s:v){
+        s.print();
+    }
+    
+    std::cout << "\n===== 6. std::vector (Smart Pointer) =====\n";
+
+    // 다형성을 유지하는 vector
+    std::vector<std::unique_ptr<student>> vp;
+
+    // 첫 번째: 클래스1 객체
+    vp.push_back(
+        std::make_unique<student>(
+            "Han", 6789012, 80
+        )
+    );
+
+    // 두 번째: 클래스3 객체
+    vp.push_back(
+        std::make_unique<studentUniversity>(
+            "Yoon", 7890123, 99, "Chemistry"
+        )
+    );
+
+    // 각각 출력
+    for (const auto& s : vp) {
+        s->print();
+    }
+
+    return 0;
 }
